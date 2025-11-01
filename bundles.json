@@ -1,0 +1,75 @@
+{
+    "manifest": [
+        {
+            "key": "assets/weapons/colt_saa/patron_1143x33mmr_lead.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "cubemaps"
+            ]
+        },
+        {
+            "key": "assets/weapons/colt_saa/weapon_colt_single_action_army_container.bundle",
+            "dependencyKeys": [
+                "assets/content/weapons/additional_hands/client_assets.bundle",
+                "assets/content/weapons/wip/kibas tuning prefabs/muzzlejets_templates/default_assets.bundle",
+                "assets/systems/effects/heathaze/defaultheathaze.bundle",
+                "assets/systems/effects/muzzleflash/muzzleflash.bundle",
+                "assets/systems/effects/smoke.bundle",
+                "assets/weapons/colt_saa/main_store.bundle",
+                "assets/weapons/colt_saa/saa_bank.bundle",
+                "assets/content/audio/weapons/generic"
+            ]
+        },
+        {
+            "key": "assets/weapons/colt_saa/weapon_colt_single_action_army_container_debugging.bundle",
+            "dependencyKeys": [
+                "assets/content/weapons/additional_hands/client_assets.bundle",
+                "assets/content/weapons/wip/kibas tuning prefabs/muzzlejets_templates/default_assets.bundle",
+                "assets/systems/effects/heathaze/defaultheathaze.bundle",
+                "assets/systems/effects/muzzleflash/muzzleflash.bundle",
+                "assets/systems/effects/smoke.bundle",
+                "assets/weapons/colt_saa/main_store.bundle",
+                "assets/weapons/colt_saa/saa_bank.bundle",
+                "assets/content/audio/weapons/generic"
+            ]
+        },
+        {
+            "key": "assets/weapons/colt_saa/weapon_colt_single_action_army_container_debugging_alt.bundle",
+            "dependencyKeys": [
+                "assets/content/weapons/additional_hands/client_assets.bundle",
+                "assets/content/weapons/wip/kibas tuning prefabs/muzzlejets_templates/default_assets.bundle",
+                "assets/systems/effects/heathaze/defaultheathaze.bundle",
+                "assets/systems/effects/muzzleflash/muzzleflash.bundle",
+                "assets/systems/effects/smoke.bundle",
+                "assets/weapons/colt_saa/main_store.bundle",
+                "assets/weapons/colt_saa/saa_bank.bundle",
+                "assets/content/audio/weapons/generic"
+            ]
+        },
+        {
+            "key": "assets/weapons/colt_saa/main_store.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "cubemaps",
+                "assets/weapons/colt_saa/texture.bundle"
+            ]
+        },
+        {
+            "key": "assets/weapons/colt_saa/texture.bundle",
+            "dependencyKeys": [                
+            ]
+        },
+        {
+            "key": "assets/weapons/colt_saa/mod_magazine_colt_army_cylinder.bundle",
+            "dependencyKeys": [
+                "assets/weapons/colt_saa/main_store.bundle"
+            ]
+        },
+        {
+            "key": "assets/weapons/colt_saa/saa_bank.bundle",
+            "dependencyKeys": [
+                
+            ]
+        }
+    ]
+}

@@ -1,0 +1,58 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>2.0.0</Version>
+    <Company>sgtlaggy</Company>
+    <Copyright>Copyright © sgtlaggy 2025</Copyright>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <DistDir>dist</DistDir>
+    <DirToZip>$(DistDir)\zip</DirToZip>
+    <ModDir>$(DirToZip)\SPT\user\mods\$(MSBuildProjectName)</ModDir>
+    <BundlePath>bundles\assets\weapons\colt_saa</BundlePath>
+  </PropertyGroup>
+
+  <Target Name="BuildDist" AfterTargets="AfterBuild">
+    <ItemGroup>
+      <Bundles Include="$(BundlePath)\*.*"/>
+      <DataFiles Include="db\*.*"/>
+    </ItemGroup>
+
+    <RemoveDir Directories="$(DistDir)"/>
+    <Copy
+        SourceFiles="$(TargetPath);bundles.json"
+        DestinationFolder="$(ModDir)"/>
+    <MakeDir
+        Directories="$(ModDir)\bundles"/>
+    <Copy
+        SourceFiles="@(Bundles)"
+        DestinationFolder="$(ModDir)\$(BundlePath)"/>
+    <Copy
+        SourceFiles="@(DataFiles)"
+        DestinationFolder="$(ModDir)\db"/>
+  </Target>
+  <Target Name="CopyPDB" AfterTargets="BuildDist" Condition="'$(Configuration)' == 'Debug'">
+    <Copy
+        SourceFiles="$(TargetDir)$(TargetName).pdb"
+        DestinationFolder="$(ModDir)"/>
+  </Target>
+  <Target Name="Zip" AfterTargets="BuildDist" Condition="'$(Configuration)' == 'Release'">
+    <ZipDirectory
+        SourceDirectory="$(DirToZip)"
+        DestinationFile="$(DistDir)\$(MSBuildProjectName)-$(Version).zip"/>
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="SPTarkov.Server.Core" Version="4.0.0" />
+    <PackageReference Include="SPTarkov.DI" Version="4.0.0" />
+    <PackageReference Include="SPTarkov.Reflection" Version="4.0.0" />
+  </ItemGroup>
+
+</Project>

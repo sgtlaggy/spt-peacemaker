@@ -1,0 +1,82 @@
+{
+    "items": [
+        {
+            "_id": "6651564f6b50749c3c503af5",
+            "_tpl": "665152810b4c784f2258d7d0",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {                
+                "UnlimitedCount": true,
+                "StackObjectsCount": 2375,
+                "FireMode": {
+                    "FireMode": "single"
+                }
+            }
+        },
+        {
+            "_id": "65f6e6c2fab2670ee1dd550f",
+            "_tpl": "665154c4019e9e7d5ad6d0cc",
+            "parentId": "6651564f6b50749c3c503af5",
+            "slotId": "mod_magazine"
+        },
+        {
+            "_id": "66515659559711f98644d702",
+            "_tpl": "665154c4019e9e7d5ad6d0cc",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {                
+                "UnlimitedCount": true,
+                "StackObjectsCount": 5732
+            }
+        },
+        {
+            "_id": "66515661ac3ab013c5a5308c",
+            "_tpl": "65f3e7fa6d952338bde17f8a",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {                
+                "UnlimitedCount": true,
+                "StackObjectsCount": 5732
+            }
+        }
+    ],
+    "barter_scheme": {
+        "6651564f6b50749c3c503af5": [
+            [
+                {
+                    "_tpl": "5e54f62086f774219b0f1937",
+                    "count": 1
+                },
+                {
+                    "_tpl": "5bc9bdb8d4351e003562b8a1",
+                    "count": 1
+                },
+                {
+                    "_tpl": "5bc9b355d4351e6d1509862a",
+                    "count": 1
+                }
+            ]
+        ],
+        "66515659559711f98644d702": [
+            [
+                {
+                    "_tpl": "5449016a4bdc2d6f028b456f",
+                    "count": 21554
+                }
+            ]
+        ],
+        "66515661ac3ab013c5a5308c": [
+            [
+                {
+                    "_tpl": "5449016a4bdc2d6f028b456f",
+                    "count": 2875
+                }
+            ]
+        ]
+    },
+    "loyal_level_items":{
+        "6651564f6b50749c3c503af5": 3,
+        "66515659559711f98644d702": 3,
+        "66515661ac3ab013c5a5308c": 3
+    }
+}

@@ -1,0 +1,316 @@
+{
+    "reserve": [
+        {
+            "locationId": "(78.797 2.4313 -13.9751|37.4873 226.9819 316.1582)",
+            "probability": 0.345273,
+            "template": {
+                "Id": "6651567375381abb786f3a5b",
+                "IsContainer": false,
+                "useGravity": true,
+                "randomRotation": false,
+                "Position": {
+                    "x": 78.797,
+                    "y": 2.4313,
+                    "z": -13.9751
+                },
+                "Rotation": {
+                    "x": 37.4873,
+                    "y": 226.9819,
+                    "z": 316.1582
+                },
+                "IsGroupPosition": false,
+                "GroupPositions": [],
+                "IsAlwaysSpawn": false,
+                "Root": "6651567738f38ab0f6c52bc2",
+                "Items": [
+                    {
+                        "_id": "6651567ed962a5b792248fa6",
+                        "_tpl": "665152810b4c784f2258d7d0"
+                    },
+                    {
+                        "_id": "665156862404d5899b738021",
+                        "_tpl": "665154c4019e9e7d5ad6d0cc",
+                        "parentId": "6651567ed962a5b792248fa6",
+                        "slotId": "mod_magazine"
+                    }
+                ]
+            },
+            "itemDistribution": [
+                {
+                    "composedKey": {
+                        "key": "6651567ed962a5b792248fa6"
+                    },
+                    "relativeProbability": 8
+                }
+            ]
+        },
+        {
+            "locationId": "(11.5916 -0.7892 4.6904|353.6969 48.8262 41.7712)",
+            "probability": 0.044532,
+            "template": {
+                "Id": "66515689253af484c5f1303a",
+                "IsContainer": false,
+                "useGravity": true,
+                "randomRotation": false,
+                "Position": {
+                    "x": 11.5916,
+                    "y": -0.7892,
+                    "z": 4.6904
+                },
+                "Rotation": {
+                    "x": 353.6969,
+                    "y": 48.8262,
+                    "z": 41.7712
+                },
+                "IsGroupPosition": false,
+                "GroupPositions": [],
+                "IsAlwaysSpawn": false,
+                "Root": "6651568ca4b26f481f19cda6",
+                "Items": [
+                    {
+                        "_id": "66515693328c890700469175",
+                        "_tpl": "665152810b4c784f2258d7d0"
+                    },
+                    {
+                        "_id": "665156918928bd149c60e827",
+                        "_tpl": "665154c4019e9e7d5ad6d0cc",
+                        "parentId": "66515693328c890700469175",
+                        "slotId": "mod_magazine"
+                    }
+                ]
+            },
+            "itemDistribution": [
+                {
+                    "composedKey": {
+                        "key": "66515693328c890700469175"
+                    },
+                    "relativeProbability": 8
+                }
+            ]
+        },
+        {
+            "locationId": "(-57.1463 2.6746 20.5125|332.6287 14.0353 93.8348)",
+            "probability": 0.007432,
+            "template": {
+                "Id": "6651569a10759cb0de48342f",
+                "IsContainer": false,
+                "useGravity": true,
+                "randomRotation": false,
+                "Position": {
+                    "x": -57.1463,
+                    "y": 2.6746,
+                    "z": 20.5125
+                },
+                "Rotation": {
+                    "x": 332.6287,
+                    "y": 14.0353,
+                    "z": 93.8348
+                },
+                "IsGroupPosition": false,
+                "GroupPositions": [],
+                "IsAlwaysSpawn": false,
+                "Root": "6651569d1466068c6cf8b2b2",
+                "Items": [
+                    {
+                        "_id": "665156a3b260a8bf5125a4b7",
+                        "_tpl": "665152810b4c784f2258d7d0"
+                    },
+                    {
+                        "_id": "665156a05ac9ddcd5afa52d2",
+                        "_tpl": "665154c4019e9e7d5ad6d0cc",
+                        "parentId": "665156a3b260a8bf5125a4b7",
+                        "slotId": "mod_magazine"
+                    }
+                ]
+            },
+            "itemDistribution": [
+                {
+                    "composedKey": {
+                        "key": "665156a3b260a8bf5125a4b7"
+                    },
+                    "relativeProbability": 8
+                }
+            ]
+        },
+        {
+            "locationId": "(-40.0311 19.3493 182.6263|359.9928 29.7891 272.4274)",
+            "probability": 0.115632,
+            "template": {
+                "Id": "665156b386eb1fb0aa4423d8",
+                "IsContainer": false,
+                "useGravity": true,
+                "randomRotation": false,
+                "Position": {
+                    "x": -40.0311,
+                    "y": 19.3493,
+                    "z": 182.6263
+                },
+                "Rotation": {
+                    "x": 359.9928,
+                    "y": 29.7891,
+                    "z": 272.4274
+                },
+                "IsGroupPosition": false,
+                "GroupPositions": [],
+                "IsAlwaysSpawn": false,
+                "Root": "665156b6e05850fe3e39d38e",
+                "Items": [
+                    {
+                        "_id": "665156bcf71631770429e3ad",
+                        "_tpl": "665152810b4c784f2258d7d0"
+                    },
+                    {
+                        "_id": "665156b953844543601b15ca",
+                        "_tpl": "665154c4019e9e7d5ad6d0cc",
+                        "parentId": "665156bcf71631770429e3ad",
+                        "slotId": "mod_magazine"
+                    }
+                ]
+            },
+            "itemDistribution": [
+                {
+                    "composedKey": {
+                        "key": "665156bcf71631770429e3ad"
+                    },
+                    "relativeProbability": 8
+                }
+            ]
+        }
+    ],
+    "woods": [
+        {
+            "locationId": "(54.0311 -1.9997 -47.0143|1.7769 44.5448 93.2316)",
+            "probability": 0.15673,
+            "template": {
+                "Id": "665156c6e89a63667409ae9b",
+                "IsContainer": false,
+                "useGravity": true,
+                "randomRotation": false,
+                "Position": {
+                    "x": 54.0311,
+                    "y": -1.9997,
+                    "z": -47.0143
+                },
+                "Rotation": {
+                    "x": 1.7769,
+                    "y": 44.5448,
+                    "z": 93.2316
+                },
+                "IsGroupPosition": false,
+                "GroupPositions": [],
+                "IsAlwaysSpawn": false,
+                "Root": "665156ca4aeb42ea90e12402",
+                "Items": [
+                    {
+                        "_id": "665156d18439fd78ee89f7fa",
+                        "_tpl": "665152810b4c784f2258d7d0"
+                    },
+                    {
+                        "_id": "665156cdfbc726f414d55e81",
+                        "_tpl": "665154c4019e9e7d5ad6d0cc",
+                        "parentId": "665156d18439fd78ee89f7fa",
+                        "slotId": "mod_magazine"
+                    }
+                ]
+            },
+            "itemDistribution": [
+                {
+                    "composedKey": {
+                        "key": "665156d18439fd78ee89f7fa"
+                    },
+                    "relativeProbability": 8
+                }
+            ]
+        },
+        {
+            "locationId": "(-203.8976 -1.006 217.1824|359.8936 156.5553 49.0165)",
+            "probability": 0.24673,
+            "template": {
+                "Id": "665156d66283b8245a51ee10",
+                "IsContainer": false,
+                "useGravity": true,
+                "randomRotation": false,
+                "Position": {
+                    "x": -203.8976,
+                    "y": -1.006,
+                    "z": 217.1824
+                },
+                "Rotation": {
+                    "x": 359.8936,
+                    "y": 156.5553,
+                    "z": 49.0165
+                },
+                "IsGroupPosition": false,
+                "GroupPositions": [],
+                "IsAlwaysSpawn": false,
+                "Root": "665156d92118013ac5fc6364",
+                "Items": [
+                    {
+                        "_id": "665156e00c98d72dd4cde0f9",
+                        "_tpl": "665152810b4c784f2258d7d0"
+                    },
+                    {
+                        "_id": "665156ddb836ed40339d2688",
+                        "_tpl": "665154c4019e9e7d5ad6d0cc",
+                        "parentId": "665156e00c98d72dd4cde0f9",
+                        "slotId": "mod_magazine"
+                    }
+                ]
+            },
+            "itemDistribution": [
+                {
+                    "composedKey": {
+                        "key": "665156e00c98d72dd4cde0f9"
+                    },
+                    "relativeProbability": 8
+                }
+            ]
+        }
+    ],
+    "factory": [
+        {
+            "locationId": "(25.5145 8.6044 40.7727|0.1531 106.4753 158.1044)",
+            "probability": 0.07643,
+            "template": {
+                "Id": "665156e757dec8b8d7dd5f0b",
+                "IsContainer": false,
+                "useGravity": true,
+                "randomRotation": false,
+                "Position": {
+                    "x": 25.5145,
+                    "y": 8.6044,
+                    "z": 40.7727
+                },
+                "Rotation": {
+                    "x": 0.1531,
+                    "y": 106.4753,
+                    "z": 158.1044
+                },
+                "IsGroupPosition": false,
+                "GroupPositions": [],
+                "IsAlwaysSpawn": false,
+                "Root": "665156eac2285ec483385e8d",
+                "Items": [
+                    {
+                        "_id": "665156ef5ddfea15aa6e1b1b",
+                        "_tpl": "665152810b4c784f2258d7d0"
+                    },
+                    {
+                        "_id": "665156edbf39d6a24be36ec7",
+                        "_tpl": "665154c4019e9e7d5ad6d0cc",
+                        "parentId": "665156ef5ddfea15aa6e1b1b",
+                        "slotId": "mod_magazine"
+                    }
+                ]
+            },
+            "itemDistribution": [
+                {
+                    "composedKey": {
+                        "key": "665156ef5ddfea15aa6e1b1b"
+                    },
+                    "relativeProbability": 4
+                }
+            ]
+        }
+    ]
+}

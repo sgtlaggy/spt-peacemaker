@@ -1,0 +1,25 @@
+{
+    "_changeWeaponName": false,
+    "_encyclopedia": "665152810b4c784f2258d7d0",
+    "_id": "65f3e931ac7e6374d1edae28",
+    "_items": [
+        {
+            "_id": "65f3e93d2054f73e342c8c7e",
+            "_tpl": "665152810b4c784f2258d7d0",
+            "upd": {
+                "FireMode": {
+                    "FireMode": "single"
+                }
+            }
+        },
+        {
+            "_id": "65f3e96e4069bbc8d4d79f8e",
+            "_tpl": "665154c4019e9e7d5ad6d0cc",
+            "parentId": "65f3e93d2054f73e342c8c7e",
+            "slotId": "mod_magazine"
+        }
+    ],
+    "_name": "Peacemaker Stock",
+    "_parent": "65f3e93d2054f73e342c8c7e",
+    "_type": "Preset"
+}
