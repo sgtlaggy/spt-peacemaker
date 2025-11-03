@@ -16,27 +16,18 @@
     <DistDir>dist</DistDir>
     <DirToZip>$(DistDir)\zip</DirToZip>
     <ModDir>$(DirToZip)\SPT\user\mods\$(MSBuildProjectName)</ModDir>
-    <BundlePath>bundles\assets\weapons\colt_saa</BundlePath>
   </PropertyGroup>
 
   <Target Name="BuildDist" AfterTargets="AfterBuild">
     <ItemGroup>
-      <Bundles Include="$(BundlePath)\*.*"/>
-      <DataFiles Include="db\*.*"/>
+      <OutputDLL Include="$(TargetPath)"/>
+      <Resources Include="Resources\**\*.*"/>
     </ItemGroup>
 
     <RemoveDir Directories="$(DistDir)"/>
     <Copy
-        SourceFiles="$(TargetPath);bundles.json"
-        DestinationFolder="$(ModDir)"/>
-    <MakeDir
-        Directories="$(ModDir)\bundles"/>
-    <Copy
-        SourceFiles="@(Bundles)"
-        DestinationFolder="$(ModDir)\$(BundlePath)"/>
-    <Copy
-        SourceFiles="@(DataFiles)"
-        DestinationFolder="$(ModDir)\db"/>
+        SourceFiles="@(OutputDLL);@(Resources)"
+        DestinationFolder="$(ModDir)\%(RecursiveDir)"/>
   </Target>
   <Target Name="CopyPDB" AfterTargets="BuildDist" Condition="'$(Configuration)' == 'Debug'">
     <Copy
