@@ -1,8 +1,1 @@
-bundles/assets/weapons/colt_saa/mod_magazine_colt_army_cylinder.bundle filter=lfs diff=lfs merge=lfs -text
-bundles/assets/weapons/colt_saa/patron_1143x33mmr_lead.bundle filter=lfs diff=lfs merge=lfs -text
-bundles/assets/weapons/colt_saa/texture.bundle filter=lfs diff=lfs merge=lfs -text
-bundles/assets/weapons/colt_saa/weapon_colt_single_action_army_container_debugging.bundle filter=lfs diff=lfs merge=lfs -text
-bundles/assets/weapons/colt_saa/weapon_colt_single_action_army_container.bundle filter=lfs diff=lfs merge=lfs -text
-bundles/assets/weapons/colt_saa/main_store.bundle filter=lfs diff=lfs merge=lfs -text
-bundles/assets/weapons/colt_saa/saa_bank.bundle filter=lfs diff=lfs merge=lfs -text
-bundles/assets/weapons/colt_saa/weapon_colt_single_action_army_container_debugging_alt.bundle filter=lfs diff=lfs merge=lfs -text
+*.bundle filter=lfs diff=lfs merge=lfs -text
