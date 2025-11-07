@@ -40,9 +40,9 @@ public class Mod(
         var globals = _db.GetGlobals();
 
         // add mastery
-        var mastering = globals.Configuration.Mastering;
-        Array.Resize(ref mastering, mastering.Length + 1);
-        mastering[mastering.Length - 1] = mastery;
+        var masteries = globals.Configuration.Mastering.ToList();
+        masteries.Add(mastery);
+        globals.Configuration.Mastering = masteries.ToArray();
 
         // add global default preset
         globals.ItemPresets.Add(preset.Id, preset);
