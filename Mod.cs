@@ -1,55 +1,57 @@
-﻿using System.Reflection;
-using SPTarkov.DI.Annotations;
+﻿using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
+using SPTarkov.Server.Core.Helpers.Server;
 using SPTarkov.Server.Core.Models.Common;
-using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
+using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Mod;
-using SPTarkov.Server.Core.Services;
-using SPTarkov.Server.Core.Services.Mod;
+using SPTarkov.Server.Core.Models.Spt.Tables;
+using SPTarkov.Server.Core.Services.Modding.Custom;
 using SPTarkov.Server.Core.Utils;
-
+using Path = System.IO.Path;
 
 namespace Peacemaker;
 
-[Injectable(TypePriority = OnLoadOrder.PostDBModLoader + 1)]
+[Injectable(TypePriority = OnLoadOrder.Preload + 1)]
 public class Mod(
-    DatabaseService _db,
+    TemplateTable _templates,
+    TradersTable _traders,
+    GlobalTable _globals,
+    LocationTable _locations,
+    BotTable _bots,
     CustomItemService _itemService,
+    ModHelper _modHelper,
     JsonUtil _json
 ) : IOnLoad
 {
-    protected static string _modDir = System.IO.Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)!;
-    protected static string _dbDir = System.IO.Path.Join(_modDir, "db");
+    protected string _modDir = _modHelper.GetAbsolutePathToModFolder();
 
-    public Task OnLoad()
+    public async Task OnLoadAsync(CancellationToken cancellationToken)
     {
-        var assort = _json.DeserializeFromFile<TraderAssort>(System.IO.Path.Join(_dbDir, "assort.json"))!;
-        var loot = _json.DeserializeFromFile<Dictionary<string, Spawnpoint[]>>(System.IO.Path.Join(_dbDir, "loot.json"))!;
-        var mastery = _json.DeserializeFromFile<Mastering>(System.IO.Path.Join(_dbDir, "mastery.json"))!;
-        var preset = _json.DeserializeFromFile<Preset>(System.IO.Path.Join(_dbDir, "preset.json"))!;
-        var templates = _json.DeserializeFromFile<Dictionary<string, NewItemFromCloneDetails>>(System.IO.Path.Join(_dbDir, "templates.json"))!;
+        var assort = await _json.DeserializeFromFileAsync<TraderAssort>(Path.Join(_modDir, "db", "assort.json"), cancellationToken);
+        var loot = await _json.DeserializeFromFileAsync<Dictionary<string, Spawnpoint[]>>(Path.Join(_modDir, "db", "loot.json"), cancellationToken);
+        var mastery = await _json.DeserializeFromFileAsync<Mastering>(Path.Join(_modDir, "db", "mastery.json"), cancellationToken);
+        var preset = await _json.DeserializeFromFileAsync<Preset>(Path.Join(_modDir, "db", "preset.json"), cancellationToken);
+        var templates = await _json.DeserializeFromFileAsync<Dictionary<string, NewItemFromCloneDetails>>(Path.Join(_modDir, "db", "templates.json"), cancellationToken);
 
         // add items to db, handbook, locales
-        foreach (var template in templates.Values)
+        foreach (var template in templates!.Values)
         {
             _itemService.CreateItemFromClone(template);
         }
 
-        var globals = _db.GetGlobals();
-
         // add mastery
-        var masteries = globals.Configuration.Mastering.ToList();
-        masteries.Add(mastery);
-        globals.Configuration.Mastering = masteries.ToArray();
+        var masteries = _globals.Configuration.Mastering.ToList();
+        masteries.Add(mastery!);
+        _globals.Configuration.Mastering = masteries.ToArray();
 
         // add global default preset
-        globals.ItemPresets.Add(preset.Id, preset);
+        _globals.ItemPresets.Add(preset!.Id, preset);
 
         // add trader items
-        var skier = _db.GetTrader(Traders.SKIER)!.Assort;
-        skier.Items.AddRange(assort.Items);
+        var skier = _traders.GetTrader(Traders.SKIER)!.Assort;
+        skier.Items.AddRange(assort!.Items);
         foreach (var (itemId, barter) in assort.BarterScheme)
         {
             skier.BarterScheme.Add(itemId, barter);
@@ -60,11 +62,10 @@ public class Mod(
         }
 
         // add to loot pools
-        var locations = _db.GetLocations();
-        locations.RezervBase.LooseLoot!.AddTransformer(LooseLootTransformer(loot["reserve"]));
-        locations.Woods.LooseLoot!.AddTransformer(LooseLootTransformer(loot["woods"]));
-        locations.Factory4Day.LooseLoot!.AddTransformer(LooseLootTransformer(loot["factory"]));
-        locations.Factory4Night.LooseLoot!.AddTransformer(LooseLootTransformer(loot["factory"]));
+        _locations.RezervBase.LooseLoot!.AddTransformer(LooseLootTransformer(loot!["reserve"]));
+        _locations.Woods.LooseLoot!.AddTransformer(LooseLootTransformer(loot["woods"]));
+        _locations.Factory4Day.LooseLoot!.AddTransformer(LooseLootTransformer(loot["factory"]));
+        _locations.Factory4Night.LooseLoot!.AddTransformer(LooseLootTransformer(loot["factory"]));
 
         var peacemakerId = templates["peacemaker"].NewId!;
         var cylinderId = templates["cylinder"].NewId!;
@@ -72,7 +73,7 @@ public class Mod(
         var ammoId = templates["cartridge"].NewId!;
         var ammoCaliber = templates["cartridge"].OverrideProperties!.Caliber!;
 
-        foreach (var location in locations.GetDictionary().Values)
+        foreach (var location in _locations.GetDictionary().Values)
         {
             if (location.StaticLoot is null)
             {
@@ -134,7 +135,7 @@ public class Mod(
         }
 
         // add peacemaker to scavs
-        var scavInventory = _db.GetBots().Types["assault"]!.BotInventory;
+        var scavInventory = _bots.Types["assault"]!.BotInventory;
         scavInventory.Ammo.Add(ammoCaliber, new()
         {
             [ammoId] = 1
@@ -153,14 +154,12 @@ public class Mod(
         _itemService.AddCustomWeaponToPMCs(peacemakerId, 7, "Holster");
 
         // allow in holster and pistol case
-        var items = _db.GetItems();
+        var items = _templates.Items;
         items[ItemTpl.INVENTORY_DEFAULT]!.Properties!.Slots!
             .First((slot) => (slot.Name == EquipmentSlots.Holster.ToString()))
             .Properties!.Filters!.First().Filter!.Add(peacemakerId);
         items[ItemTpl.LOCKABLECONTAINER_PISTOL_CASE]!.Properties!.Grids!
             .First().Properties!.Filters!.First().Filter!.Add(peacemakerId);
-
-        return Task.CompletedTask;
     }
 
     protected static Func<LooseLoot?, LooseLoot?> LooseLootTransformer(Spawnpoint[] loot)
